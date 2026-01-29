@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Info - Platform Informasi Mahasiswa USH</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/jpg" href="/assets/LOGO.jpg">
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        /* Palet Warna */
+        :root {
+            --primary: #1C4E80;
+            --secondary-dark: #0D1B2A;
+            --white-clean: #FFFFFF;
+            --neutral-gray: #F2F4F7;
+            --accent: #4BA3C3;
+        }
+
+        /* Gaya Tampilan Dasar */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--white-clean);
+            color: var(--secondary-dark);
+            transition: background-color 0.3s, color 0.3s;
+            min-height: 100vh;
+        }
+        
+        /* Dark Mode - DIPERBAIKI */
+        body.dark-mode {
+            background-color: var(--secondary-dark) !important;
+            color: var(--white-clean) !important;
+        }
+        body.dark-mode .navbar,
+        body.dark-mode .card,
+        body.dark-mode .offcanvas {
+            background-color: #1a2c41 !important;
+            color: var(--white-clean) !important;
+            border-color: #2c4a63 !important;
+        }
+        body.dark-mode .form-control,
+        body.dark-mode .list-group-item,
+        body.dark-mode .dropdown-menu {
+            background-color: #0d1b2a !important;
+            color: var(--white-clean) !important;
+            border-color: #2c4a63 !important;
+        }
+        body.dark-mode .nav-link,
+        body.dark-mode .btn-link,
+        body.dark-mode .dropdown-item {
+            color: var(--accent) !important;
+        }
+        body.dark-mode .text-dark,
+        body.dark-mode .text-muted {
+            color: var(--white-clean) !important;
+        }
+        body.dark-mode .bg-white {
+            background-color: #1a2c41 !important;
+        }
+        body.dark-mode .bg-neutral {
+            background-color: #0d1b2a !important;
+        }
+        body.dark-mode .table {
+            color: var(--white-clean) !important;
+        }
+        body.dark-mode .table-bordered th,
+        body.dark-mode .table-bordered td {
+            border-color: #2c4a63 !important;
+        }
+        body.dark-mode .bg-light {
+            background-color: #1a2c41 !important;
+        }
+        
+        /* FOOTER DARK MODE FIX - SAAS */
+        .footer-custom {
+            background-color: var(--secondary-dark);
+            color: var(--white-clean);
+            transition: all 0.3s ease;
+        }
+        
+        body.dark-mode .footer-custom {
+            background-color: #1a2c41 !important;
+            color: #ffffff !important;
+        }
+        
+        body.dark-mode .footer-custom h5,
+        body.dark-mode .footer-custom p,
+        body.dark-mode .footer-custom li,
+        body.dark-mode .footer-custom span,
+        body.dark-mode .footer-custom .small,
+        body.dark-mode .footer-custom .text-white {
+            color: #ffffff !important;
+        }
+        
+        .footer-custom a {
+            color: #e0e0e0 !important;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-custom a:hover {
+            color: var(--accent) !important;
+            text-decoration: underline;
+        }
+        
+        body.dark-mode .footer-custom a {
+            color: var(--accent) !important;
+        }
+        
+        body.dark-mode .footer-custom a:hover {
+            color: #3b8eb5 !important;
+        }
+        
+        body.dark-mode .footer-custom .border-top {
+            border-color: #2c4a63 !important;
+        }
+        
+        body.dark-mode .footer-custom .text-accent {
+            color: var(--accent) !important;
+        }
+        
+        /* Tipografi */
+        h1, h2, h3, h4, h5, h6, .navbar-brand {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+        
+        /* Elemen Kustom */
+        .btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        .btn-primary:hover {
+            background-color: #153c61;
+            border-color: #153c61;
+            transform: translateY(-1px);
+        }
+        .btn-accent {
+            background-color: var(--accent);
+            border-color: var(--accent);
+            color: var(--secondary-dark);
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        .btn-accent:hover {
+            background-color: #3b8eb5;
+            border-color: #3b8eb5;
+        }
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+        .text-primary-ush {
+            color: var(--primary) !important;
+        }
+        .bg-neutral {
+            background-color: var(--neutral-gray);
+        }
+        .text-accent {
+            color: var(--accent) !important;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background-color: var(--primary);
+            color: var(--white-clean);
+            padding: 80px 0;
+            border-radius: 0 0 50px 50px;
+        }
+        .hero-logo {
+            max-width: 150px;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        /* Floating WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.05);
+        }
+
+        /* Floating Support Button - SAAS Feature */
+        .support-float {
+            position: fixed;
+            width: 56px;
+            height: 56px;
+            bottom: 100px;
+            right: 30px;
+            background-color: var(--primary);
+            color: var(--white-clean);
+            border-radius: 50px;
+            text-align: center;
+            font-size: 24px;
+            box-shadow: 0 4px 12px rgba(28, 78, 128, 0.3);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid var(--white-clean);
+        }
+        .support-float:hover {
+            background-color: var(--accent);
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 6px 16px rgba(75, 163, 195, 0.4);
+        }
+        body.dark-mode .support-float {
+            background-color: var(--accent);
+            color: var(--secondary-dark);
+        }
+        body.dark-mode .support-float:hover {
+            background-color: var(--primary);
+            color: var(--white-clean);
+        }
+
+        /* Support Ticket Status Badges - SAAS Feature */
+        .ticket-badge {
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 12px;
+        }
+        .ticket-open {
+            background-color: #28a745;
+            color: white;
+        }
+        .ticket-pending {
+            background-color: #ffc107;
+            color: black;
+        }
+        .ticket-resolved {
+            background-color: #6c757d;
+            color: white;
+        }
+        .ticket-closed {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        /* Support Form Styles - SAAS Feature */
+        .support-attachment-preview {
+            max-width: 100px;
+            max-height: 100px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        /* Animation for Highlights */
+        .highlight-widget {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        /* Video Placeholder */
+        .video-container {
+            position: relative;
+            width: 100%;
+            height: 0;
+            padding-bottom: 56.25%;
+        }
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+        }
+
+        /* Cursor Pointer */
+        .cursor-pointer {
+            cursor: pointer;
+        }
+        
+        /* Fix untuk tombol kembali */
+        .back-button {
+            margin-bottom: 20px;
+        }
+        
+        /* Animasi smooth untuk semua transisi */
+        * {
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+    </style>
+</head>
+<body id="app">
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top border-bottom shadow-sm">
+        <div class="container">
+            <a class="navbar-brand text-primary-ush" href="#">
+                <img src="assets/LOGO.jpg" alt="Logo RI" class="me-2" style="height: 30px; border-radius: 4px;">
+                Room Info
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" data-page="home"><i data-feather="home" class="me-1"></i> Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="news"><i data-feather="rss" class="me-1"></i> Hot News</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="scholarship"><i data-feather="gift" class="me-1"></i> Beasiswa</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="achievement"><i data-feather="award" class="me-1"></i> Prestasi</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="calendar"><i data-feather="calendar" class="me-1"></i> Kalender</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="support"><i data-feather="life-buoy" class="me-1"></i> Support</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav ms-lg-3">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="profileDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <span id="nav-profile-name">Mahasiswa</span> <i data-feather="user"></i>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
+                            <li><a class="dropdown-item" href="#" data-page="profile"><i data-feather="settings" class="me-2"></i> Edit Profil</a></li>
+                            <li><a class="dropdown-item" href="#" data-page="support"><i data-feather="life-buoy" class="me-2"></i> Support Center</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><button class="dropdown-item" id="toggleDarkMode"><i data-feather="moon" class="me-2"></i> Dark Mode</button></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5" id="main-content">
+        <!-- Konten akan dimuat di sini -->
+    </main>
+
+    <!-- Modal Detail Tiket Support - SAAS Feature -->
+    <div class="modal fade" id="ticketDetailModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <!-- Konten akan diisi secara dinamis -->
+            </div>
+        </div>
+    </div>
+
+    <a href="https://wa.me/6281234567890?text=Halo%20Admin%20Akademik%20USH,%20saya%20membutuhkan%20bantuan%20terkait%20informasi%20mahasiswa." class="whatsapp-float" target="_blank" title="Hubungi Student Center">
+        <i data-feather="message-circle"></i>
+    </a>
+
+    <!-- Floating Support Button - SAAS Feature -->
+    <div class="support-float" title="Bantuan & Dukungan">
+        <i data-feather="life-buoy"></i>
+    </div>
+
+    <!-- FOOTER YANG SUDAH DIPERBAIKI UNTUK DARK MODE -->
+    <footer class="footer-custom pt-5 pb-3">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5 class="text-accent mb-3">ROOM INFO</h5>
+                    <p class="small mb-3">Wadah Informasi Mahasiswa Universitas Sugeng Hartono. Platform terpercaya untuk berita terkini, beasiswa, prestasi, dan kalender akademik kampus.</p>
+                    <p class="small text-white-50">**CATATAN:** Gambar LOGO.jpg dan file video V1.mp4 serta foto1.jpeg hanya berupa placeholder dan harus ada di folder `assets` Anda.</p>
+                </div>
+
+                <div class="col-md-3 mb-4">
+                    <h5 class="text-accent mb-3">Navigasi Cepat</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="small" data-page="news"><i data-feather="chevron-right" style="width: 14px; height: 14px;" class="me-1"></i> Hot News</a></li>
+                        <li class="mb-2"><a href="#" class="small" data-page="scholarship"><i data-feather="chevron-right" style="width: 14px; height: 14px;" class="me-1"></i> Beasiswa</a></li>
+                        <li class="mb-2"><a href="#" class="small" data-page="achievement"><i data-feather="chevron-right" style="width: 14px; height: 14px;" class="me-1"></i> Prestasi</a></li>
+                        <li class="mb-2"><a href="#" class="small" data-page="calendar"><i data-feather="chevron-right" style="width: 14px; height: 14px;" class="me-1"></i> Kalender Akademik</a></li>
+                        <li class="mb-2"><a href="#" class="small" data-page="support"><i data-feather="chevron-right" style="width: 14px; height: 14px;" class="me-1"></i> Support Center</a></li>
+                        <li class="mb-2"><a href="#" class="small" data-page="profile"><i data-feather="chevron-right" style="width: 14px; height: 14px;" class="me-1"></i> Profil Mahasiswa</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-5 mb-4">
+                    <h5 class="text-accent mb-3">Hubungi Kami</h5>
+                    <div class="row">
+                        <div class="col-12 mb-2">
+                            <p class="small mb-1"><i data-feather="mail" class="me-2" style="width: 16px; color: var(--accent);"></i> Email: akademik@sugenghartono.ac.id</p>
+                        </div>
+                        <div class="col-12 mb-2">
+                            <p class="small mb-1"><i data-feather="instagram" class="me-2" style="width: 16px; color: var(--accent);"></i> Instagram: @ush.sugenghartono</p>
+                        </div>
+                        <div class="col-12 mb-2">
+                            <p class="small mb-1"><i data-feather="message-circle" class="me-2" style="width: 16px; color: var(--accent);"></i> WhatsApp Center: 0812-3456-7890</p>
+                        </div>
+                        <div class="col-12 mb-2">
+                            <p class="small mb-1"><i data-feather="life-buoy" class="me-2" style="width: 16px; color: var(--accent);"></i> Support: support@roominfo-ush.ac.id</p>
+                        </div>
+                        <div class="col-12 mb-2">
+                            <p class="small mb-1"><i data-feather="map-pin" class="me-2" style="width: 16px; color: var(--accent);"></i> Alamat Kampus: Jl. Teknologi No. 1, Jakarta</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center pt-4 border-top border-secondary">
+                <p class="mb-0 small">
+                    &copy; <span id="currentYear"></span> Room Info. All Rights Reserved. 
+                    Dibuat dengan <i data-feather="heart" style="width: 14px; color: #ff6b6b;"></i> untuk Mahasiswa USH.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+
+    <script>
+    // === FUNGSI GLOBAL YANG DIPERLUKAN ===
+    
+    // Buat navigate() tersedia secara global
+    let navigate;
+    let showSimulationAlert;
+    let supportTickets = [];
+    
+    // Fungsi global lainnya
+    function getStatusBadgeClass(status) {
+        switch(status) {
+            case 'open': return 'ticket-open';
+            case 'pending': return 'ticket-pending';
+            case 'resolved': return 'ticket-resolved';
+            case 'closed': return 'ticket-closed';
+            default: return 'bg-secondary';
+        }
+    }
+    
+    function getCategoryColor(category) {
+        const colors = {
+            technical: 'primary',
+            content: 'info',
+            scholarship: 'success',
+            achievement: 'warning',
+            calendar: 'secondary',
+            account: 'danger',
+            suggestion: 'light text-dark',
+            bug: 'dark',
+            other: 'light text-dark'
+        };
+        return colors[category] || 'light text-dark';
+    }
+    
+    function getCategoryLabel(category) {
+        const labels = {
+            technical: 'Teknis',
+            content: 'Konten',
+            scholarship: 'Beasiswa',
+            achievement: 'Prestasi',
+            calendar: 'Kalender',
+            account: 'Akun',
+            suggestion: 'Saran',
+            bug: 'Bug',
+            other: 'Lainnya'
+        };
+        return labels[category] || category;
+    }
+    
+    function getPriorityColor(priority) {
+        const colors = {
+            low: 'success',
+            medium: 'warning',
+            high: 'danger',
+            critical: 'dark'
+        };
+        return colors[priority] || 'secondary';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Inisialisasi Feather Icons
+        feather.replace();
+
+        // Atur tahun saat ini di footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // --- DATA SIMULASI ---
+        const newsData = [
+            { id: 1, title: "Pembukaan Pendaftaran KIP-K 2025", category: "Akademik", date: "2025-05-10", views: 1500, liked: false, content: "Detail pendaftaran untuk Kartu Indonesia Pintar Kuliah (KIP-K) tahun akademik 2025/2026 telah dibuka. Mahasiswa diharapkan segera melengkapi berkas yang dibutuhkan. Batas pendaftaran hingga 30 Mei 2025. **Poster:** assets/foto1.jpeg" },
+            { id: 2, title: "UKT Semester Ganjil 2025/2026", category: "Kebijakan Kampus", date: "2025-05-01", views: 980, liked: false, content: "Pengumuman resmi mengenai jadwal pembayaran Uang Kuliah Tunggal (UKT) untuk semester ganjil akan dimulai pada 1-14 Juli 2025. Keterlambatan pembayaran akan dikenakan sanksi administrasi." },
+            { id: 3, title: "Lomba Desain Logo HIMA Baru", category: "HIMA", date: "2025-05-15", views: 450, liked: false, content: "Himpunan Mahasiswa Teknik Informasi mengadakan lomba desain logo untuk identitas baru. Total hadiah jutaan rupiah! Pendaftaran dan detail bisa dilihat di website HIMA." },
+        ];
+
+        const scholarshipData = [
+            { id: 101, name: "Beasiswa Unggulan USH", category: "Kampus", benefit: "Potongan UKT 50%", requirement: "IPK min 3.50, aktif di UKM.", timeline: "Buka: 1 Jun 2025 | Tutup: 30 Jun 2025", link: "#", doc: "KTM, KHS, Surat Keterangan UKM" },
+            { id: 102, name: "Beasiswa LPDP Tahap 2", category: "Pemerintah", benefit: "Dana Pendidikan Penuh + Biaya Hidup", requirement: "Lulusan S1/S2, Skor TOEFL/IELTS", timeline: "Buka: 1 Aug 2025 | Tutup: 15 Sep 2025", link: "https://lpdp.kemenkeu.go.id/", doc: "Ijazah, Transkrip Nilai, Sertifikat Bahasa" },
+            { id: 103, name: "Beasiswa Perusahaan X", category: "Lembaga Eksternal", benefit: "Bantuan Dana Rp 5 Juta/Semester", requirement: "Mahasiswa Aktif Jurusan Teknik/Sains", timeline: "Buka: 1 Jul 2025 | Tutup: 31 Jul 2025", link: "#", doc: "CV, Surat Rekomendasi Fakultas" },
+        ];
+
+        const achievementData = [
+            { id: 201, name: "Martda Angela", nim: "062302054", major: "Bisnis Digital", semester: 5, field: "Bisnis", desc: "Juara 1 Lomba Aplikasi Mobile Nasional 'Smart Campus' 2025.", certificate: "Sertifikat-Angela.pdf", photo: "assets/foto1.jpeg" },
+            { id: 202, name: "Bagus Setiawan", nim: "202203055", major: "Akuntansi", semester: 6, field: "Seni & Budaya", desc: "Pemenang Student Exchange ke Jepang Program Budaya 2024.", certificate: "Piagam-Bagus.pdf", photo: "assets/foto1.jpeg" },
+        ];
+
+        const academicCalendarData = [
+            { date: "2025-07-01", title: "Pembayaran UKT Ganjil 2025/2026 Dimulai", type: "Deadline Administrasi" },
+            { date: "2025-07-14", title: "Batas Akhir Pembayaran UKT Ganjil", type: "Deadline Administrasi" },
+            { date: "2025-08-19", title: "Awal Kuliah Semester Ganjil", type: "Jadwal Perkuliahan" },
+            { date: "2025-10-14", title: "Ujian Tengah Semester (UTS) Ganjil", type: "Jadwal UTS/UAS" },
+            { date: "2025-12-16", title: "Ujian Akhir Semester (UAS) Ganjil", type: "Jadwal UTS/UAS" },
+            { date: "2026-01-01", title: "Libur Semester Ganjil Dimulai", type: "Libur Semester" },
+            { date: "2026-02-17", title: "Awal Kuliah Semester Genap", type: "Jadwal Perkuliahan" },
+        ];
+
+        // Support Tickets Data
+        supportTickets = JSON.parse(localStorage.getItem('supportTickets')) || [];
+
+        // --- LOGIKA UTAMA APLIKASI ---
+
+        // 1. Initial State / Local Storage
+        const defaultProfile = {
+            name: 'Mahasiswa USH',
+            nim: '202X00XXX',
+            campus: 'Universitas Sugeng Hartono',
+            major: 'Teknik Informasi',
+            batch: '202X',
+            photo: 'user-default.png',
+            email: 'mahasiswa@student.sugenghartono.ac.id'
+        };
+        let userProfile = JSON.parse(localStorage.getItem('userProfile')) || defaultProfile;
+
+        // Fungsi untuk update Nama di Navbar
+        function updateNavProfileName() {
+            const navNameElement = document.getElementById('nav-profile-name');
+            if (navNameElement) {
+                navNameElement.textContent = userProfile.name;
+            }
+        }
+        updateNavProfileName();
+
+        // Fungsi untuk Mengubah Mode Tampilan - DIPERBAIKI
+        document.getElementById('toggleDarkMode').addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            if (document.body.classList.contains('dark-mode')) {
+                document.getElementById('toggleDarkMode').innerHTML = `<i data-feather="sun" class="me-2"></i> Light Mode`;
+                localStorage.setItem('darkMode', 'enabled');
+            } else {
+                document.getElementById('toggleDarkMode').innerHTML = `<i data-feather="moon" class="me-2"></i> Dark Mode`;
+                localStorage.setItem('darkMode', 'disabled');
+            }
+            feather.replace();
+        });
+        
+        // Cek preferensi dark mode dari localStorage
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            document.body.classList.add('dark-mode');
+            document.getElementById('toggleDarkMode').innerHTML = `<i data-feather="sun" class="me-2"></i> Light Mode`;
+        }
+        
+        // 2. Routing / Page Loading
+        const mainContent = document.getElementById('main-content');
+        const pageRenderers = {
+            'home': renderHomePage,
+            'news': renderNewsPage,
+            'scholarship': renderScholarshipPage,
+            'achievement': renderAchievementPage,
+            'calendar': renderCalendarPage,
+            'profile': renderProfilePage,
+            'support': renderSupportPage
+        };
+
+        // Definisikan navigate() di sini
+        navigate = function(pageId) {
+            mainContent.innerHTML = '';
+            
+            document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            const activeLink = document.querySelector(`.navbar-nav .nav-link[data-page="${pageId}"]`);
+            if (activeLink) activeLink.classList.add('active');
+
+            if (pageRenderers[pageId]) {
+                pageRenderers[pageId]();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                mainContent.innerHTML = '<div class="alert alert-danger">Halaman tidak ditemukan.</div>';
+            }
+        };
+
+        // Event listener untuk navigasi
+        document.querySelectorAll('[data-page]').forEach(el => {
+            el.addEventListener('click', (e) => {
+                e.preventDefault();
+                navigate(e.currentTarget.dataset.page);
+            });
+        });
+
+        // Event listener untuk floating support button
+        document.querySelector('.support-float').addEventListener('click', (e) => {
+            e.preventDefault();
+            navigate('support');
+        });
+
+        // 3. Renderer Halaman
+
+        // 3.1. Homepage (Beranda)
+        function renderHomePage() {
+            mainContent.innerHTML = `
+                <section class="hero-section text-center mb-5">
+                    <div class="container">
+                        <div class="row align-items-center">
+                            <div class="col-md-8 text-md-start mb-4 mb-md-0">
+                                <h1 class="display-5 animate-text">Selamat Datang di Room Info</h1>
+                                <h2 class="h4 fw-light text-white-50">Platform Informasi Mahasiswa USH</h2>
+                                <p class="mt-3 fs-5">Semua informasi penting kampus dalam genggaman Anda. Dapatkan berita, beasiswa, dan jadwal akademik terbaru.</p>
+                                <div class="mt-4">
+                                    <button class="btn btn-accent btn-lg me-3" data-page="news">Cek Berita Terkini</button>
+                                    <button class="btn btn-outline-light btn-lg" data-page="support">Butuh Bantuan?</button>
+                                </div>
+                            </div>
+                            <div class="col-md-4 text-md-end">
+                                <img src="assets/LOGO.jpg" alt="Logo USH" class="hero-logo shadow-lg">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <h2 class="text-center text-primary-ush mb-4">Fitur Utama</h2>
+                <hr class="mb-5">
+                
+                <div class="row g-4 mb-5">
+                    <div class="col-md-3">
+                        <div class="card p-4 h-100 text-center highlight-widget" data-delay="0">
+                            <div class="mb-3 text-accent"><i data-feather="rss" style="width: 36px; height: 36px;"></i></div>
+                            <h5 class="card-title">Hot News</h5>
+                            <p class="card-text small">Berita dan pengumuman terkini dari kampus.</p>
+                            <button class="btn btn-sm btn-outline-primary mt-2" data-page="news">Lihat Semua</button>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card p-4 h-100 text-center highlight-widget" data-delay="100">
+                            <div class="mb-3 text-accent"><i data-feather="gift" style="width: 36px; height: 36px;"></i></div>
+                            <h5 class="card-title">Beasiswa</h5>
+                            <p class="card-text small">Informasi beasiswa Internal & Eksternal.</p>
+                            <button class="btn btn-sm btn-outline-primary mt-2" data-page="scholarship">Telusuri</button>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card p-4 h-100 text-center highlight-widget" data-delay="200">
+                            <div class="mb-3 text-accent"><i data-feather="award" style="width: 36px; height: 36px;"></i></div>
+                            <h5 class="card-title">Prestasi</h5>
+                            <p class="card-text small">Apresiasi Mahasiswa Berprestasi USH.</p>
+                            <button class="btn btn-sm btn-outline-primary mt-2" data-page="achievement">Cek Daftar</button>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card p-4 h-100 text-center highlight-widget" data-delay="300">
+                            <div class="mb-3 text-accent"><i data-feather="calendar" style="width: 36px; height: 36px;"></i></div>
+                            <h5 class="card-title">Kalender</h5>
+                            <p class="card-text small">Jadwal UTS, UAS, dan Deadline Akademik.</p>
+                            <button class="btn btn-sm btn-outline-primary mt-2" data-page="calendar">Lihat Jadwal</button>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="my-5">
+
+                <h2 class="text-center text-primary-ush mb-4">Akses Cepat & Media Kampus</h2>
+                <div class="row g-4 mb-5">
+                    <div class="col-md-6">
+                        <div class="card p-4 h-100 bg-neutral">
+                            <h4 class="text-primary-ush">Aksi Cepat</h4>
+                            <a href="#" data-page="news" class="btn btn-accent btn-lg w-100 mb-3 text-dark">
+                                <i data-feather="zap" class="me-2"></i> Cek Berita Terkini
+                            </a>
+                            <a href="#" onclick="showSimulationAlert('Deadline UKT Berikut: 14 Juli 2025. Segera lunasi pembayaran!');" class="btn btn-warning btn-lg w-100 mb-3">
+                                <i data-feather="clock" class="me-2"></i> Lihat Deadline UKT
+                            </a>
+                            <a href="#" data-page="support" class="btn btn-success btn-lg w-100">
+                                <i data-feather="life-buoy" class="me-2"></i> Dapatkan Bantuan
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card p-4 h-100">
+                            <h4 class="text-primary-ush">Video Kegiatan Kampus</h4>
+                            <div class="video-container">
+                                <video controls autoplay muted loop>
+                                    <source src="assets/V1.mp4" type="video/mp4">
+                                    Browser Anda tidak mendukung tag video. (Simulasi: V1.mp4)
+                                </video>
+                            </div>
+                            <p class="mt-2 small text-muted">Cuplikan Kegiatan Mahasiswa Universitas Sugeng Hartono.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card p-4 bg-primary text-white mt-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h4 class="mb-3">Butuh Bantuan Teknis?</h4>
+                            <p class="mb-0">Tim support kami siap membantu Anda 24/7. Laporkan masalah teknis, berikan saran, atau minta bantuan melalui Support Center kami.</p>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <button class="btn btn-light btn-lg" data-page="support">
+                                <i data-feather="life-buoy" class="me-2"></i> Ke Support Center
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            feather.replace();
+            
+            // Anime.js Animation
+            anime({
+                targets: '.highlight-widget',
+                opacity: [0, 1],
+                translateY: [20, 0],
+                delay: anime.stagger(100)
+            });
+            
+            // Event listener untuk button di homepage
+            document.querySelectorAll('[data-page]').forEach(el => {
+                el.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    navigate(e.currentTarget.dataset.page);
+                });
+            });
+        }
+
+        // 3.2. Hot News (Berita Terkini)
+        function renderNewsPage() {
+            const categories = ["Semua", "Akademik", "Kebijakan Kampus", "UKM", "BEM", "HIMA", "Prestasi Mahasiswa", "Event Kampus"];
+            const newsListHtml = newsData.map(n => `
+                <div class="col-md-4 mb-4 news-card" data-category="${n.category}" data-views="${n.views}" data-date="${n.date}">
+                    <div class="card h-100 cursor-pointer" onclick="window.showNewsDetail(${n.id})">
+                        <img src="${n.content.includes('Poster: assets/foto1.jpeg') ? 'assets/foto1.jpeg' : 'https://via.placeholder.com/600x400?text=Berita+Kampus'}" class="card-img-top" alt="Poster Berita" style="height: 200px; object-fit: cover; border-radius: 12px 12px 0 0;">
+                        <div class="card-body">
+                            <span class="badge bg-primary mb-2">${n.category}</span>
+                            <h5 class="card-title text-primary-ush">${n.title}</h5>
+                            <p class="card-text small text-muted">${n.content.substring(0, 100)}...</p>
+                            <div class="d-flex justify-content-between align-items-center small mt-3">
+                                <span><i data-feather="eye" style="width: 14px;"></i> ${n.views}</span>
+                                <span><i data-feather="calendar" style="width: 14px;"></i> ${new Date(n.date).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' })}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            mainContent.innerHTML = `
+                <h2 class="text-primary-ush mb-4"><i data-feather="rss" class="me-2"></i> Hot News</h2>
+                <p class="lead">Seluruh berita dan pengumuman terbaru dari kampus.</p>
+                <hr>
+
+                <div class="row mb-4 align-items-center">
+                    <div class="col-md-6 mb-3 mb-md-0">
+                        <label for="newsCategory" class="form-label fw-bold">Kategori Berita</label>
+                        <select id="newsCategory" class="form-select">
+                            ${categories.map(c => `<option value="${c}">${c}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="newsSort" class="form-label fw-bold">Urutkan Berdasarkan</label>
+                        <select id="newsSort" class="form-select">
+                            <option value="date-desc">Tanggal Terbaru</option>
+                            <option value="date-asc">Tanggal Terlama</option>
+                            <option value="popular">Terpopuler (Views)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="row" id="news-list">
+                    ${newsListHtml}
+                </div>
+            `;
+            feather.replace();
+
+            document.getElementById('newsCategory').addEventListener('change', filterNews);
+            document.getElementById('newsSort').addEventListener('change', filterNews);
+        }
+
+        // 3.3. Beasiswa
+        function renderScholarshipPage() {
+            const scholarshipListHtml = scholarshipData.map(s => `
+                <div class="col-md-6 col-lg-4 mb-4 scholarship-card" data-category="${s.category}">
+                    <div class="card h-100 cursor-pointer" onclick="window.showScholarshipDetail(${s.id})">
+                        <div class="card-body">
+                            <span class="badge bg-accent mb-2">${s.category}</span>
+                            <h5 class="card-title text-primary-ush">${s.name}</h5>
+                            <p class="card-text small mb-2">${s.benefit}</p>
+                            <p class="card-text small text-danger"><i data-feather="clock" style="width: 14px;"></i> Tutup: ${s.timeline.split('Tutup: ')[1]}</p>
+                            <button class="btn btn-sm btn-outline-primary mt-2">Lihat Detail</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            mainContent.innerHTML = `
+                <h2 class="text-primary-ush mb-4"><i data-feather="gift" class="me-2"></i> Beasiswa Mahasiswa</h2>
+                <p class="lead">Temukan informasi beasiswa dari Kampus, Pemerintah, dan Lembaga Eksternal.</p>
+                <hr>
+
+                <div class="row mb-4">
+                    <div class="col-md-4">
+                        <label for="scholarshipCategory" class="form-label fw-bold">Filter Kategori</label>
+                        <select id="scholarshipCategory" class="form-select">
+                            <option value="Semua">Semua Kategori</option>
+                            <option value="Kampus">Kampus (Internal USH)</option>
+                            <option value="Pemerintah">Pemerintah (KIP-K, LPDP)</option>
+                            <option value="Lembaga Eksternal">Lembaga Eksternal</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="row" id="scholarship-list">
+                    ${scholarshipListHtml}
+                </div>
+            `;
+            feather.replace();
+            document.getElementById('scholarshipCategory').addEventListener('change', filterScholarship);
+        }
+        
+        // 3.4. Prestasi
+        function renderAchievementPage() {
+            const achievementListHtml = achievementData.map(a => `
+                <div class="col-md-6 col-lg-4 mb-4 achievement-card" data-semester="${a.semester}" data-field="${a.field}">
+                    <div class="card h-100 cursor-pointer" onclick="window.showAchievementDetail(${a.id})">
+                        <img src="${a.photo}" class="card-img-top" alt="Foto Prestasi" style="height: 200px; object-fit: cover; border-radius: 12px 12px 0 0;">
+                        <div class="card-body">
+                            <span class="badge bg-warning text-dark mb-2">${a.field}</span>
+                            <h5 class="card-title text-primary-ush">${a.name}</h5>
+                            <p class="card-text small text-muted">${a.desc.substring(0, 70)}...</p>
+                            <p class="card-text small fw-bold">Semester: ${a.semester}</p>
+                            <button class="btn btn-sm btn-outline-primary mt-2">Lihat Profil</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            mainContent.innerHTML = `
+                <h2 class="text-primary-ush mb-4"><i data-feather="award" class="me-2"></i> Mahasiswa Berprestasi</h2>
+                <p class="lead">Apresiasi untuk mahasiswa USH yang telah mengharumkan nama kampus.</p>
+                <hr>
+
+                <h3 class="text-accent mb-4">Mahasiswa Berprestasi Minggu Ini: ${achievementData[0].name}</h3>
+
+                <div class="row mb-4">
+                    <div class="col-md-6 mb-3 mb-md-0">
+                        <label for="achievementField" class="form-label fw-bold">Filter Bidang</label>
+                        <select id="achievementField" class="form-select">
+                            <option value="Semua">Semua Bidang</option>
+                            <option value="Teknologi">Teknologi</option>
+                            <option value="Seni & Budaya">Seni & Budaya</option>
+                            <option value="Sains">Sains</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="achievementSemester" class="form-label fw-bold">Filter Semester</label>
+                        <select id="achievementSemester" class="form-select">
+                            <option value="Semua">Semua Semester</option>
+                            <option value="2">Semester 2</option>
+                            <option value="4">Semester 4</option>
+                            <option value="6">Semester 6</option>
+                            <option value="8">Semester 8</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="row" id="achievement-list">
+                    ${achievementListHtml}
+                </div>
+            `;
+            feather.replace();
+            document.getElementById('achievementField').addEventListener('change', filterAchievement);
+            document.getElementById('achievementSemester').addEventListener('change', filterAchievement);
+        }
+
+        // 3.5. Kalender Akademik
+        function renderCalendarPage() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = now.getMonth();
+
+            const calendarHtml = generateCalendar(year, month);
+            const eventListHtml = academicCalendarData.map(e => {
+                const eventDate = new Date(e.date);
+                return `
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <span class="badge bg-primary me-2">${eventDate.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' })}</span>
+                            <strong>${e.title}</strong>
+                        </div>
+                        <span class="badge bg-accent text-dark">${e.type}</span>
+                        <button class="btn btn-sm btn-outline-primary" onclick="window.showEventDetail('${e.title.replace(/'/g, "\\'")}')">Detail</button>
+                    </li>
+                `;
+            }).join('');
+
+            mainContent.innerHTML = `
+                <h2 class="text-primary-ush mb-4"><i data-feather="calendar" class="me-2"></i> Kalender Akademik</h2>
+                <p class="lead">Jadwal resmi UTS, UAS, Libur, dan Deadline Administrasi Kampus.</p>
+                <hr>
+
+                <div class="row">
+                    <div class="col-md-7 mb-4">
+                        <div class="card p-4">
+                            <h4 class="text-center text-accent mb-3">Jadwal ${now.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' })}</h4>
+                            <div id="calendar-view">
+                                ${calendarHtml}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-5 mb-4">
+                        <div class="card p-4 h-100">
+                            <h4 class="text-primary-ush">Daftar Acara Penting</h4>
+                            <ul class="list-group list-group-flush mt-3">
+                                ${eventListHtml}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            `;
+            feather.replace();
+        }
+
+        // 3.6. Profil Mahasiswa
+        function renderProfilePage() {
+            mainContent.innerHTML = `
+                <h2 class="text-primary-ush mb-4"><i data-feather="user" class="me-2"></i> Profil Mahasiswa</h2>
+                <p class="lead">Lihat dan perbarui informasi data diri Anda.</p>
+                <hr>
+
+                <div class="card p-4 mb-4">
+                    <div class="text-center mb-4">
+                        <img src="${userProfile.photo === 'user-default.png' ? 'https://via.placeholder.com/150?text=Foto+Profil' : userProfile.photo}" id="profile-photo-display" alt="Foto Profil" class="rounded-circle mb-3 border border-primary border-3" style="width: 150px; height: 150px; object-fit: cover;">
+                        <h3>${userProfile.name}</h3>
+                        <p class="text-muted">${userProfile.nim}</p>
+                    </div>
+                    
+                    <h4 class="text-accent mb-3">Informasi Dasar</h4>
+                    <form id="profile-form">
+                        <div class="mb-3">
+                            <label for="profileName" class="form-label fw-bold">Nama Lengkap</label>
+                            <input type="text" class="form-control" id="profileName" value="${userProfile.name}" required>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="profileNIM" class="form-label fw-bold">NIM</label>
+                                <input type="text" class="form-control" id="profileNIM" value="${userProfile.nim}" required disabled>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="profileCampus" class="form-label fw-bold">Kampus</label>
+                                <input type="text" class="form-control" id="profileCampus" value="${userProfile.campus}" required disabled>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="profileMajor" class="form-label fw-bold">Jurusan</label>
+                                <input type="text" class="form-control" id="profileMajor" value="${userProfile.major}" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="profileBatch" class="form-label fw-bold">Angkatan</label>
+                                <input type="number" class="form-control" id="profileBatch" value="${userProfile.batch}" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="profileEmail" class="form-label fw-bold">Email</label>
+                            <input type="email" class="form-control" id="profileEmail" value="${userProfile.email}" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="profilePhoto" class="form-label fw-bold">Ubah Foto Profil (Simulasi)</label>
+                            <input type="file" class="form-control" id="profilePhoto" accept="image/*">
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-lg w-100">Simpan Perubahan</button>
+                    </form>
+                </div>
+            `;
+            feather.replace();
+
+            document.getElementById('profile-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                userProfile.name = document.getElementById('profileName').value;
+                userProfile.major = document.getElementById('profileMajor').value;
+                userProfile.batch = document.getElementById('profileBatch').value;
+                userProfile.email = document.getElementById('profileEmail').value;
+                
+                const photoInput = document.getElementById('profilePhoto');
+                if (photoInput.files.length > 0) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        userProfile.photo = e.target.result;
+                        document.getElementById('profile-photo-display').src = userProfile.photo;
+                        localStorage.setItem('userProfile', JSON.stringify(userProfile));
+                        updateNavProfileName();
+                        showSimulationAlert('Profil berhasil diperbarui!');
+                    }
+                    reader.readAsDataURL(photoInput.files[0]);
+                } else {
+                    localStorage.setItem('userProfile', JSON.stringify(userProfile));
+                    updateNavProfileName();
+                    showSimulationAlert('Profil berhasil diperbarui!');
+                }
+            });
+        }
+
+        // 3.7. Support Page (Support SAAS - FIXED)
+        function renderSupportPage() {
+            mainContent.innerHTML = `
+                <h2 class="text-primary-ush mb-4"><i data-feather="life-buoy" class="me-2"></i>Support Center</h2>
+                <p class="lead">Butuh bantuan? Tim support kami siap membantu Anda.</p>
+                
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="card p-4 mb-4">
+                            <h4 class="text-accent mb-4">Kirim Tiket Dukungan Baru</h4>
+                            <form id="mainSupportForm">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="mainSupportName" class="form-label">Nama</label>
+                                        <input type="text" class="form-control" id="mainSupportName" 
+                                               value="${userProfile.name}" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="mainSupportEmail" class="form-label">Email</label>
+                                        <input type="email" class="form-control" id="mainSupportEmail" 
+                                               value="${userProfile.email}" required>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="mainSupportSubject" class="form-label">Subjek</label>
+                                    <input type="text" class="form-control" id="mainSupportSubject" 
+                                           placeholder="Jelaskan masalah Anda secara singkat" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="mainSupportCategory" class="form-label">Kategori</label>
+                                    <select class="form-select" id="mainSupportCategory" required>
+                                        <option value="technical">Masalah Teknis</option>
+                                        <option value="content">Konten & Berita</option>
+                                        <option value="scholarship">Beasiswa</option>
+                                        <option value="achievement">Prestasi</option>
+                                        <option value="calendar">Kalender Akademik</option>
+                                        <option value="account">Akun & Profil</option>
+                                        <option value="suggestion">Saran Pengembangan</option>
+                                        <option value="bug">Laporkan Bug</option>
+                                        <option value="other">Lainnya</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="mainSupportPriority" class="form-label">Prioritas</label>
+                                    <select class="form-select" id="mainSupportPriority" required>
+                                        <option value="low">Rendah (Pertanyaan Umum)</option>
+                                        <option value="medium" selected>Sedang (Kesalahan Data)</option>
+                                        <option value="high">Tinggi (Fitur Tidak Berfungsi)</option>
+                                        <option value="critical">Kritis (Aplikasi Down)</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="mainSupportMessage" class="form-label">Deskripsi Detail</label>
+                                    <textarea class="form-control" id="mainSupportMessage" rows="6" required
+                                              placeholder="Jelaskan masalah atau pertanyaan Anda secara detail. Sertakan langkah-langkah yang sudah Anda coba (jika ada)."></textarea>
+                                    <div class="form-text">
+                                        Tips: Jelaskan dengan jelas, sertakan tangkapan layar jika memungkinkan.
+                                    </div>
+                                </div>
+                                <div class="mb-4">
+                                    <label class="form-label">Lampiran (Opsional)</label>
+                                    <div class="input-group">
+                                        <input type="file" class="form-control" id="mainSupportAttachment" 
+                                               accept=".jpg,.jpeg,.png,.pdf,.doc,.docx,.txt" multiple>
+                                        <button class="btn btn-outline-secondary" type="button" 
+                                                onclick="document.getElementById('mainSupportAttachment').value=''; document.getElementById('attachmentPreview').innerHTML=''">
+                                            <i data-feather="x" style="width: 16px;"></i>
+                                        </button>
+                                    </div>
+                                    <div class="form-text">Maksimal 5MB per file. Maksimal 3 file.</div>
+                                    <div id="attachmentPreview" class="mt-2"></div>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-lg w-100">
+                                    <i data-feather="send" class="me-2"></i>Kirim Tiket Dukungan
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="card p-4 mb-4 bg-neutral">
+                            <h5 class="text-primary-ush"><i data-feather="phone-call" class="me-2"></i>Kontak Langsung</h5>
+                            <ul class="list-unstyled mt-3">
+                                <li class="mb-3">
+                                    <strong><i data-feather="mail" class="me-2" style="width: 16px;"></i>Email Support</strong>
+                                    <p class="small mb-0">support@roominfo-ush.ac.id</p>
+                                    <p class="small text-muted">Respon dalam 6 jam kerja</p>
+                                </li>
+                                <li class="mb-3">
+                                    <strong><i data-feather="message-circle" class="me-2" style="width: 16px;"></i>WhatsApp</strong>
+                                    <p class="small mb-0">+62 812 3456 7890</p>
+                                    <p class="small text-muted">Senin-Jumat, 08:00-16:00 WIB</p>
+                                </li>
+                                <li class="mb-3">
+                                    <strong><i data-feather="clock" class="me-2" style="width: 16px;"></i>Jam Operasional</strong>
+                                    <p class="small mb-0">Senin - Jumat: 08:00-16:00 WIB</p>
+                                    <p class="small mb-0">Sabtu: 08:00-12:00 WIB</p>
+                                    <p class="small text-muted">Minggu & Hari Libur: Tutup</p>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="card p-4 mb-4">
+                            <h5 class="text-primary-ush"><i data-feather="book" class="me-2"></i>Panduan Cepat</h5>
+                            <div class="accordion accordion-flush mt-3" id="supportGuide">
+                                <div class="accordion-item">
+                                    <h6 class="accordion-header">
+                                        <button class="accordion-button collapsed py-2" type="button" 
+                                                data-bs-toggle="collapse" data-bs-target="#guide1">
+                                            Cara Melaporkan Bug
+                                        </button>
+                                    </h6>
+                                    <div id="guide1" class="accordion-collapse collapse" 
+                                         data-bs-parent="#supportGuide">
+                                        <div class="accordion-body small">
+                                            1. Jelaskan apa yang terjadi<br>
+                                            2. Sertakan langkah reproduksi<br>
+                                            3. Lampirkan tangkapan layar<br>
+                                            4. Sebutkan perangkat & browser
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="accordion-item">
+                                    <h6 class="accordion-header">
+                                        <button class="accordion-button collapsed py-2" type="button" 
+                                                data-bs-toggle="collapse" data-bs-target="#guide2">
+                                            Status Tiket Dukungan
+                                        </button>
+                                    </h6>
+                                    <div id="guide2" class="accordion-collapse collapse" 
+                                         data-bs-parent="#supportGuide">
+                                        <div class="accordion-body small">
+                                            • <span class="ticket-badge ticket-open">Open</span>: Sedang diproses<br>
+                                            • <span class="ticket-badge ticket-pending">Pending</span>: Menunggu respon Anda<br>
+                                            • <span class="ticket-badge ticket-resolved">Resolved</span>: Selesai<br>
+                                            • <span class="ticket-badge ticket-closed">Closed</span>: Ditutup
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card p-4" style="background: linear-gradient(135deg, var(--primary), var(--accent)); 
+                                                    color: white;">
+                            <h5><i data-feather="zap" class="me-2"></i>Statistik Dukungan</h5>
+                            <div class="row text-center mt-3">
+                                <div class="col-6">
+                                    <h3 class="mb-0">24/7</h3>
+                                    <p class="small mb-0">Dukungan Online</p>
+                                </div>
+                                <div class="col-6">
+                                    <h3 class="mb-0">≤ 6h</h3>
+                                    <p class="small mb-0">Waktu Respon</p>
+                                </div>
+                            </div>
+                            <p class="small mt-3 mb-0 opacity-75">
+                                <i data-feather="check-circle" class="me-1"></i>
+                                98% masalah terselesaikan dalam 24 jam
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Ticket History - SAAS Feature -->
+                <div class="card p-4 mt-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h5 class="text-accent mb-0"><i data-feather="list" class="me-2"></i>Riwayat Tiket Anda</h5>
+                        <button class="btn btn-sm btn-outline-primary" onclick="loadSupportTickets()">
+                            <i data-feather="refresh-cw" class="me-1" style="width: 14px;"></i>Refresh
+                        </button>
+                    </div>
+                    <div id="supportTicketsContainer">
+                        <div class="text-center py-5">
+                            <i data-feather="inbox" style="width: 48px; height: 48px;" class="text-muted mb-3"></i>
+                            <p class="text-muted">Belum ada tiket dukungan</p>
+                            <p class="small text-muted">Kirim tiket pertama Anda melalui form di atas</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            feather.replace();
+            
+            // Setup form submission
+            document.getElementById('mainSupportForm').addEventListener('submit', handleSupportSubmission);
+            document.getElementById('mainSupportAttachment').addEventListener('change', handleAttachmentPreview);
+            
+            // Load existing tickets
+            loadSupportTickets();
+        }
+
+        // 4. FUNGSI PENDUKUNG
+
+        // 4.1. Fungsi Filter
+        function filterNews() {
+            const category = document.getElementById('newsCategory').value;
+            const sort = document.getElementById('newsSort').value;
+            const list = document.getElementById('news-list');
+            const cards = Array.from(document.querySelectorAll('.news-card'));
+
+            cards.forEach(card => {
+                const isVisible = category === 'Semua' || card.getAttribute('data-category') === category;
+                card.style.display = isVisible ? 'block' : 'none';
+            });
+
+            if (sort.startsWith('date')) {
+                cards.sort((a, b) => {
+                    const dateA = new Date(a.getAttribute('data-date'));
+                    const dateB = new Date(b.getAttribute('data-date'));
+                    return sort === 'date-asc' ? dateA - dateB : dateB - dateA;
+                });
+            } else if (sort === 'popular') {
+                cards.sort((a, b) => b.getAttribute('data-views') - a.getAttribute('data-views'));
+            }
+
+            cards.forEach(card => list.appendChild(card));
+        }
+
+        function filterScholarship() {
+            const category = document.getElementById('scholarshipCategory').value;
+            document.querySelectorAll('.scholarship-card').forEach(card => {
+                const isVisible = category === 'Semua' || card.getAttribute('data-category') === category;
+                card.style.display = isVisible ? 'block' : 'none';
+            });
+        }
+
+        function filterAchievement() {
+            const field = document.getElementById('achievementField').value;
+            const semester = document.getElementById('achievementSemester').value;
+            document.querySelectorAll('.achievement-card').forEach(card => {
+                const matchField = field === 'Semua' || card.getAttribute('data-field') === field;
+                const matchSemester = semester === 'Semua' || card.getAttribute('data-semester') === semester;
+                card.style.display = (matchField && matchSemester) ? 'block' : 'none';
+            });
+        }
+
+        // 4.2. Fungsi Kalender
+        function generateCalendar(year, month) {
+            const date = new Date(year, month, 1);
+            const firstDay = date.getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            
+            let calendar = `<table class="table table-bordered text-center small"><thead><tr>`;
+            const dayNames = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+            dayNames.forEach(day => {
+                calendar += `<th>${day}</th>`;
+            });
+            calendar += `</tr></thead><tbody><tr>`;
+            
+            let dayCounter = 1;
+            for (let i = 0; i < firstDay; i++) {
+                calendar += `<td></td>`;
+            }
+
+            while (dayCounter <= daysInMonth) {
+                if ((dayCounter + firstDay - 1) % 7 === 0 && dayCounter !== 1) {
+                    calendar += `</tr><tr>`;
+                }
+
+                const currentDate = `${year}-${String(month + 1).padStart(2, '0')}-${String(dayCounter).padStart(2, '0')}`;
+                const event = academicCalendarData.find(e => e.date === currentDate);
+                let cellClass = '';
+                let tooltip = '';
+                let title = '';
+
+                if (event) {
+                    cellClass = 'bg-accent text-dark fw-bold cursor-pointer';
+                    tooltip = `data-bs-toggle="tooltip" data-bs-placement="top" title="${event.title} (${event.type})"`;
+                    title = event.title;
+                } else if (dayCounter === new Date().getDate() && month === new Date().getMonth() && year === new Date().getFullYear()) {
+                     cellClass = 'bg-primary text-white fw-bold';
+                }
+
+                calendar += `<td class="${cellClass}" ${tooltip} onclick="${event ? `window.showEventDetail('${title.replace(/'/g, "\\'")}')` : ''}">${dayCounter}</td>`;
+                dayCounter++;
+            }
+
+            while ((dayCounter + firstDay - 2) % 7 !== 6) {
+                calendar += `<td></td>`;
+                dayCounter++;
+            }
+
+            calendar += `</tr></tbody></table>`;
+            return calendar;
+        }
+
+        // 4.3. Fungsi Support SAAS - FIXED
+        function handleSupportSubmission(e) {
+            e.preventDefault();
+            
+            const ticket = {
+                id: Date.now(),
+                name: document.getElementById('mainSupportName').value,
+                email: document.getElementById('mainSupportEmail').value,
+                subject: document.getElementById('mainSupportSubject').value,
+                category: document.getElementById('mainSupportCategory').value,
+                priority: document.getElementById('mainSupportPriority').value,
+                message: document.getElementById('mainSupportMessage').value,
+                status: 'open',
+                createdAt: new Date().toISOString(),
+                updatedAt: new Date().toISOString(),
+                responses: [],
+                attachments: []
+            };
+            
+            // Handle attachment
+            const attachmentInput = document.getElementById('mainSupportAttachment');
+            if (attachmentInput.files.length > 0) {
+                Array.from(attachmentInput.files).forEach(file => {
+                    if (file.size > 5 * 1024 * 1024) {
+                        showSimulationAlert(`File ${file.name} terlalu besar (maksimal 5MB)`);
+                        return;
+                    }
+                    ticket.attachments.push({
+                        name: file.name,
+                        type: file.type,
+                        size: file.size
+                    });
+                });
+            }
+            
+            // Add to tickets array
+            supportTickets.unshift(ticket);
+            localStorage.setItem('supportTickets', JSON.stringify(supportTickets));
+            
+            // Clear form
+            e.target.reset();
+            document.getElementById('attachmentPreview').innerHTML = '';
+            
+            // Show success message
+            showSimulationAlert('Tiket dukungan berhasil dikirim! Tim support kami akan menghubungi Anda dalam waktu 6 jam kerja.');
+            
+            // Refresh tickets list
+            loadSupportTickets();
+        }
+
+        function handleAttachmentPreview(e) {
+            const preview = document.getElementById('attachmentPreview');
+            preview.innerHTML = '';
+            
+            Array.from(e.target.files).forEach(file => {
+                if (file.size > 5 * 1024 * 1024) {
+                    showSimulationAlert(`File ${file.name} melebihi batas 5MB.`);
+                    return;
+                }
+                
+                const fileDiv = document.createElement('div');
+                fileDiv.className = 'd-inline-block me-2 mb-2';
+                
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const img = document.createElement('img');
+                        img.src = e.target.result;
+                        img.className = 'support-attachment-preview';
+                        img.title = file.name;
+                        fileDiv.appendChild(img);
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    fileDiv.innerHTML = `
+                        <div class="text-center">
+                            <i data-feather="file" style="width: 24px; height: 24px;"></i>
+                            <div class="small text-truncate" style="max-width: 80px;">${file.name}</div>
+                        </div>
+                    `;
+                }
+                
+                preview.appendChild(fileDiv);
+            });
+            feather.replace();
+        }
+
+        function loadSupportTickets() {
+            const container = document.getElementById('supportTicketsContainer');
+            
+            if (!supportTickets || supportTickets.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-5">
+                        <i data-feather="inbox" style="width: 48px; height: 48px;" class="text-muted mb-3"></i>
+                        <p class="text-muted">Belum ada tiket dukungan</p>
+                        <p class="small text-muted">Kirim tiket pertama Anda melalui form di atas</p>
+                    </div>
+                `;
+                feather.replace();
+                return;
+            }
+            
+            const ticketsHtml = supportTickets.map(ticket => `
+                <div class="card mb-3 border-${getPriorityColor(ticket.priority)} border-start border-3">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <h6 class="card-title mb-1">${ticket.subject}</h6>
+                                <p class="small text-muted mb-2">
+                                    <span class="badge bg-${getCategoryColor(ticket.category)} me-2">${getCategoryLabel(ticket.category)}</span>
+                                    <span class="badge ${getStatusBadgeClass(ticket.status)} me-2">${ticket.status}</span>
+                                    ${new Date(ticket.createdAt).toLocaleDateString('id-ID')}
+                                </p>
+                                <p class="small mb-2 text-truncate">${ticket.message.substring(0, 150)}...</p>
+                            </div>
+                            <button class="btn btn-sm btn-outline-primary" 
+                                    onclick="window.viewTicketDetail(${ticket.id})">
+                                <i data-feather="eye" style="width: 14px;"></i>
+                            </button>
+                        </div>
+                        ${ticket.attachments && ticket.attachments.length > 0 ? `
+                            <div class="mt-2">
+                                <i data-feather="paperclip" style="width: 14px;" class="me-1"></i>
+                                <span class="small">${ticket.attachments.length} lampiran</span>
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+            
+            container.innerHTML = ticketsHtml;
+            feather.replace();
+        }
+
+        // 5. FUNGSI GLOBAL WINDOW - FIXED VERSION
+
+        // 5.1. Detail Berita - DIPERBAIKI
+        window.showNewsDetail = (id) => {
+            const news = newsData.find(n => n.id === id);
+            if (!news) return;
+
+            mainContent.innerHTML = `
+                <button class="btn btn-outline-primary mb-3 back-button" onclick="navigate('news')"><i data-feather="arrow-left" class="me-1"></i> Kembali ke Hot News</button>
+                <div class="card p-4">
+                    <h1 class="text-primary-ush">${news.title}</h1>
+                    <p class="small text-muted mb-3">
+                        <span class="badge bg-primary me-2">${news.category}</span>
+                        <i data-feather="calendar" style="width: 14px;"></i> ${new Date(news.date).toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
+                    </p>
+                    
+                    ${news.content.includes('Poster: foto1.jpeg') ? `<img src="assets/foto1.jpeg" alt="Poster Berita" class="img-fluid rounded mb-4" style="max-height: 400px; object-fit: contain;">` : ''}
+
+                    <p class="lead">${news.content}</p>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                    
+                    <hr class="my-4">
+                    
+                    <div class="d-flex align-items-center mb-4">
+                        <button class="btn btn-outline-danger me-3" onclick="window.toggleLike(${news.id})">
+                            <i data-feather="${news.liked ? 'heart' : 'heart'}" class="me-1" style="${news.liked ? 'fill: red;' : ''}"></i> 
+                            <span id="like-count-${news.id}">${news.liked ? '1' : '0'}</span> Like
+                        </button>
+                        <button class="btn btn-outline-secondary me-3" onclick="showSimulationAlert('Fitur Komentar sedang dikembangkan!')">
+                            <i data-feather="message-square" class="me-1"></i> Komentar
+                        </button>
+                        <button class="btn btn-outline-success" onclick="window.shareContent('${news.title}')">
+                            <i data-feather="share-2" class="me-1"></i> Share
+                        </button>
+                    </div>
+                </div>
+            `;
+            feather.replace();
+        };
+
+        // 5.2. Detail Beasiswa - DIPERBAIKI
+        window.showScholarshipDetail = (id) => {
+            const scholarship = scholarshipData.find(s => s.id === id);
+            if (!scholarship) return;
+
+            mainContent.innerHTML = `
+                <button class="btn btn-outline-primary mb-3 back-button" onclick="navigate('scholarship')"><i data-feather="arrow-left" class="me-1"></i> Kembali ke Daftar Beasiswa</button>
+                <div class="card p-4">
+                    <h1 class="text-primary-ush">${scholarship.name}</h1>
+                    <span class="badge bg-primary mb-4">${scholarship.category}</span>
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="card p-3 bg-neutral">
+                                <h5 class="text-primary-ush"><i data-feather="dollar-sign" class="me-2"></i> Benefit</h5>
+                                <p>${scholarship.benefit}</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card p-3 bg-neutral">
+                                <h5 class="text-primary-ush"><i data-feather="calendar" class="me-2"></i> Timeline</h5>
+                                <p>${scholarship.timeline}</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h4 class="mt-3 text-accent">Persyaratan Umum</h4>
+                    <ul>
+                        <li>${scholarship.requirement}</li>
+                        <li>WNI aktif sebagai mahasiswa USH</li>
+                        <li>Tidak sedang menerima beasiswa lain</li>
+                    </ul>
+                    
+                    <h4 class="mt-4 text-accent">Dokumen yang Diperlukan</h4>
+                    <p>${scholarship.doc}</p>
+                    
+                    <hr class="my-4">
+                    
+                    <div class="d-flex flex-column flex-md-row gap-3">
+                        <a href="${scholarship.link}" target="_blank" class="btn btn-primary btn-lg flex-fill">
+                            <i data-feather="external-link" class="me-2"></i> Tautan Pendaftaran
+                        </a>
+                        <button class="btn btn-accent btn-lg flex-fill text-dark" onclick="window.remindDeadline('${scholarship.name}', '${scholarship.timeline.split('Tutup: ')[1]}')">
+                            <i data-feather="bell" class="me-2"></i> Ingatkan Deadline
+                        </button>
+                    </div>
+                </div>
+            `;
+            feather.replace();
+        };
+
+        // 5.3. Detail Prestasi - DIPERBAIKI
+        window.showAchievementDetail = (id) => {
+            const achievement = achievementData.find(a => a.id === id);
+            if (!achievement) return;
+
+            mainContent.innerHTML = `
+                <button class="btn btn-outline-primary mb-3 back-button" onclick="navigate('achievement')"><i data-feather="arrow-left" class="me-1"></i> Kembali ke Daftar Prestasi</button>
+                <div class="card p-4">
+                    <h1 class="text-primary-ush mb-4">Apresiasi Prestasi ${achievement.name}</h1>
+                    
+                    <div class="card mb-4 p-3 bg-neutral">
+                        <div class="row align-items-center">
+                            <div class="col-auto">
+                                <img src="https://via.placeholder.com/100?text=Foto" alt="Foto Profil" class="rounded-circle" style="width: 80px; height: 80px; object-fit: cover;">
+                            </div>
+                            <div class="col">
+                                <h4 class="mb-1">${achievement.name}</h4>
+                                <p class="mb-0 small text-muted"><strong>NIM:</strong> ${achievement.nim} | <strong>Jurusan:</strong> ${achievement.major}</p>
+                                <p class="mb-0 small text-muted"><strong>Semester:</strong> ${achievement.semester} | <strong>Bidang:</strong> ${achievement.field}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4 class="text-accent">Deskripsi Prestasi</h4>
+                    <p class="lead">${achievement.desc}</p>
+                    
+                    <h4 class="mt-4 text-accent">Bukti dan Dokumentasi</h4>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <p class="fw-bold">Sertifikat/Piagam (Simulasi)</p>
+                            <img src="https://via.placeholder.com/600x400?text=Sertifikat" alt="Sertifikat" class="img-fluid rounded shadow">
+                        </div>
+                        <div class="col-md-6">
+                            <p class="fw-bold">Foto/Dokumentasi Kegiatan</p>
+                            <img src="${achievement.photo}" alt="Foto Kegiatan" class="img-fluid rounded shadow">
+                        </div>
+                    </div>
+                </div>
+            `;
+            feather.replace();
+        };
+
+        // 5.4. Detail Event Kalender - DIPERBAIKI
+        window.showEventDetail = (title) => {
+            const event = academicCalendarData.find(e => e.title === title);
+            if (!event) return;
+
+            mainContent.innerHTML = `
+                <button class="btn btn-outline-primary mb-3 back-button" onclick="navigate('calendar')"><i data-feather="arrow-left" class="me-1"></i> Kembali ke Kalender</button>
+                <div class="card p-4">
+                    <h1 class="text-primary-ush">${event.title}</h1>
+                    <p class="small text-muted mb-4"><i data-feather="calendar" class="me-1"></i> ${new Date(event.date).toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })} | <span class="badge bg-accent text-dark">${event.type}</span></p>
+                    
+                    <h4 class="text-accent">Informasi Lengkap</h4>
+                    <p>Ini adalah halaman detail untuk acara **${event.title}**. Semua mahasiswa diharapkan memperhatikan jadwal ini.</p>
+
+                    <ul class="list-group list-group-flush mb-4">
+                        <li class="list-group-item"><i data-feather="map-pin" class="me-2"></i> <strong>Lokasi:</strong> Aula Utama Kampus A</li>
+                        <li class="list-group-item"><i data-feather="users" class="me-2"></i> <strong>Pembicara:</strong> Rektor USH & Dekan Fakultas</li>
+                        <li class="list-group-item"><i data-feather="image" class="me-2"></i> <strong>Poster:</strong> Tersedia di papan pengumuman</li>
+                    </ul>
+
+                    <a href="#" class="btn btn-primary btn-lg" onclick="showSimulationAlert('Simulasi Pendaftaran: Tautan ini akan menuju ke sistem pendaftaran resmi.')">
+                        <i data-feather="external-link" class="me-2"></i> Tautan Pendaftaran
+                    </a>
+                </div>
+            `;
+            feather.replace();
+        };
+
+        // 5.5. Detail Tiket Support - DIPERBAIKI
+        window.viewTicketDetail = (ticketId) => {
+            const ticket = supportTickets.find(t => t.id === ticketId);
+            if (!ticket) return;
+
+            const modalContent = `
+                <div class="modal-header">
+                    <h5 class="modal-title">${ticket.subject}</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-4">
+                        <p><strong>Status:</strong> <span class="badge ${getStatusBadgeClass(ticket.status)}">${ticket.status}</span></p>
+                        <p><strong>Kategori:</strong> <span class="badge bg-${getCategoryColor(ticket.category)}">${getCategoryLabel(ticket.category)}</span></p>
+                        <p><strong>Prioritas:</strong> <span class="badge bg-${getPriorityColor(ticket.priority)}">${ticket.priority}</span></p>
+                        <p><strong>Dibuat:</strong> ${new Date(ticket.createdAt).toLocaleString('id-ID')}</p>
+                        <p><strong>Terakhir Diupdate:</strong> ${new Date(ticket.updatedAt).toLocaleString('id-ID')}</p>
+                    </div>
+                    
+                    <h6>Pesan:</h6>
+                    <div class="card p-3 bg-light mb-4">
+                        <p class="mb-0">${ticket.message}</p>
+                    </div>
+                    
+                    ${ticket.attachments && ticket.attachments.length > 0 ? `
+                        <h6>Lampiran:</h6>
+                        <div class="mb-4">
+                            ${ticket.attachments.map(att => `
+                                <span class="badge bg-secondary me-2">
+                                    <i data-feather="paperclip" style="width: 12px;"></i> ${att.name}
+                                </span>
+                            `).join('')}
+                        </div>
+                    ` : ''}
+                    
+                    <h6>Balasan:</h6>
+                    ${ticket.responses && ticket.responses.length > 0 ? ticket.responses.map(res => `
+                        <div class="card mb-2">
+                            <div class="card-body p-3">
+                                <div class="d-flex justify-content-between">
+                                    <strong>${res.sender === 'admin' ? 'Support Team' : 'Anda'}</strong>
+                                    <small class="text-muted">${new Date(res.timestamp).toLocaleString('id-ID')}</small>
+                                </div>
+                                <p class="mb-0 mt-2">${res.message}</p>
+                            </div>
+                        </div>
+                    `).join('') : '<p class="text-muted">Belum ada balasan</p>'}
+                    
+                    <div class="mt-4">
+                        <textarea class="form-control mb-2" id="responseMessage" rows="3" 
+                                  placeholder="Tulis balasan Anda..." ${ticket.status === 'closed' ? 'disabled' : ''}></textarea>
+                        <button class="btn btn-primary" onclick="window.sendResponse(${ticket.id})" 
+                                ${ticket.status === 'closed' ? 'disabled' : ''}>
+                            <i data-feather="send" class="me-1"></i>Kirim Balasan
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            const modalElement = document.getElementById('ticketDetailModal');
+            modalElement.querySelector('.modal-content').innerHTML = modalContent;
+            const modal = new bootstrap.Modal(modalElement);
+            modal.show();
+            feather.replace();
+        };
+
+        // 5.6. Fungsi Interaksi Umum
+        window.toggleLike = (id) => {
+            const news = newsData.find(n => n.id === id);
+            if (news) {
+                news.liked = !news.liked;
+                showSimulationAlert(news.liked ? 'Berita disukai!' : 'Like dibatalkan.');
+            }
+        };
+
+        window.shareContent = (title) => {
+            showSimulationAlert(`Simulasi Share: "${title}" telah dibagikan.`);
+        };
+
+        window.remindDeadline = (name, deadline) => {
+            showSimulationAlert(`SIMULASI: Deadline beasiswa ${name} (${deadline}) berhasil ditambahkan ke Kalender!`);
+        };
+
+        window.sendResponse = (ticketId) => {
+            const message = document.getElementById('responseMessage').value;
+            if (!message.trim()) {
+                showSimulationAlert('Harap isi pesan balasan.');
+                return;
+            }
+            
+            const ticket = supportTickets.find(t => t.id === ticketId);
+            if (!ticket) return;
+            
+            if (!ticket.responses) ticket.responses = [];
+            
+            ticket.responses.push({
+                sender: 'user',
+                message: message,
+                timestamp: new Date().toISOString()
+            });
+            
+            ticket.updatedAt = new Date().toISOString();
+            localStorage.setItem('supportTickets', JSON.stringify(supportTickets));
+            
+            document.getElementById('responseMessage').value = '';
+            showSimulationAlert('Balasan terkirim! Tim support akan menanggapi balasan Anda.');
+            
+            // Refresh modal
+            window.viewTicketDetail(ticketId);
+        };
+
+        // Definisikan showSimulationAlert di scope global
+        showSimulationAlert = (message) => {
+            // Create alert element
+            const alertDiv = document.createElement('div');
+            alertDiv.className = 'alert alert-info alert-dismissible fade show position-fixed';
+            alertDiv.style.cssText = 'top: 20px; right: 20px; z-index: 9999; max-width: 400px;';
+            alertDiv.innerHTML = `
+                <strong>Informasi:</strong> ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            document.body.appendChild(alertDiv);
+            
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                if (alertDiv.parentNode) {
+                    alertDiv.parentNode.removeChild(alertDiv);
+                }
+            }, 3000);
+        };
+
+        // Assign ke window agar tersedia secara global
+        window.navigate = navigate;
+        window.showSimulationAlert = showSimulationAlert;
+
+        // 6. INISIALISASI APLIKASI
+        navigate('home');
+    });
+    </script>
+</body>
+</html>
